@@ -165,7 +165,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="nav" id="nav">
  <div class="nav-inner">
@@ -184,15 +184,34 @@
 </nav>
 
 <main id="main">
-<section class="hero">
- <img class="hero-img" src="images/ciccia2.webp" alt="Tavola apparecchiata con carne alla piastra da UNICO Restaurant, Valmontone" width="1600" height="1000" fetchpriority="high"/>
- <div class="wrap hero-copy">
-  <p class="kicker">Valmontone, Roma</p>
-  <h1>Ristorante e steakhouse a <em>Valmontone</em></h1>
-  <p class="claim">Il piacere della cucina.</p>
-  <div class="btn-row"><a class="btn btn--primary" href="https://preenota.it/r/unico-restaurant">Prenota un tavolo</a><a class="btn" href="menu.html">Guarda il menù</a></div>
- </div>
+<!-- 1) In index.html, replace: <section class="hero"> with: -->
+<!-- 1) In index.html, replace: <section class="hero"> with: -->
+<section class="hero hero--with-chef">
+  <img class="hero-img" src="images/ciccia2.webp"
+       alt="Tavola apparecchiata con carne alla piastra da UNICO Restaurant, Valmontone"
+       width="1600" height="1000" fetchpriority="high"/>
+
+  <!-- Illustrazione cliccabile: porta direttamente alla prenotazione -->
+  <a class="hero-chef" href="https://preenota.it/r/unico-restaurant"
+     aria-label="Prenota il tuo tavolo da UNICO Restaurant">
+    <img src="images/unico-chef-cta.svg"
+         alt="Il nostro cuoco ti invita a prenotare il tuo tavolo da UNICO Restaurant"
+         width="1312" height="1199" fetchpriority="high"/>
+  </a>
+
+  <!-- Mantieni qui il blocco hero-copy già presente nel tuo index.html -->
+  <div class="wrap hero-copy">
+    <p class="kicker">Valmontone, Roma</p>
+    <h1>Ristorante e steakhouse a <em>Valmontone</em></h1>
+    <p class="claim">Il piacere della cucina.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="https://preenota.it/r/unico-restaurant">Prenota un tavolo</a>
+      <a class="btn" href="menu.html">Guarda il menù</a>
+    </div>
+  </div>
 </section>
+
+
 
 <section class="band"><div class="wrap">
  <div class="head"><h2>UNICO in breve</h2>

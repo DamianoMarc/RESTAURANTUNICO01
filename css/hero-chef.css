@@ -1,0 +1,97 @@
+/* UNICO — illustrazione CTA nella prima schermata */
+.hero--with-chef {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero--with-chef .hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 48px, 1180px);
+  margin-inline: auto;
+  padding-right: min(42%, 500px);
+}
+
+.hero--with-chef .hero-chef {
+  position: absolute;
+  z-index: 3;
+  right: max(3vw, calc((100vw - 1320px) / 2));
+  bottom: -3%;
+  display: block;
+  width: clamp(300px, 39vw, 540px);
+  line-height: 0;
+  text-decoration: none;
+  transition: transform .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero--with-chef .hero-chef:hover {
+  transform: translateY(-5px) scale(1.015);
+}
+
+.hero--with-chef .hero-chef:focus-visible {
+  outline: 3px solid #9c3b2e;
+  outline-offset: 5px;
+  border-radius: 12px;
+}
+
+.hero--with-chef .hero-chef img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgb(0 0 0 / 22%));
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero--with-chef .hero-copy {
+    padding-right: min(35%, 300px);
+  }
+  .hero--with-chef .hero-chef {
+    width: clamp(250px, 38vw, 350px);
+    right: -1%;
+    bottom: 0;
+  }
+}
+
+/* First mobile: testo e pulsanti prima, illustrazione subito sotto */
+@media (max-width: 600px) {
+  .hero--with-chef {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+    padding-top: clamp(72px, 16vw, 104px);
+    padding-bottom: 0;
+  }
+
+  .hero--with-chef .hero-copy {
+    width: min(100% - 36px, 520px);
+    margin-inline: auto;
+    padding: 0;
+    text-align: center;
+  }
+
+  .hero--with-chef .hero-copy .btn-row {
+    justify-content: center;
+  }
+
+  .hero--with-chef .hero-chef {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: flex-end;
+    width: min(86vw, 390px);
+    margin: -4px 0 -2px auto;
+  }
+
+  .hero--with-chef .hero-chef img {
+    filter: drop-shadow(0 8px 16px rgb(0 0 0 / 18%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--with-chef .hero-chef { transition: none; }
+  .hero--with-chef .hero-chef:hover { transform: none; }
+}

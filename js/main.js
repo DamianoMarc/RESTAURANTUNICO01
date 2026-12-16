@@ -176,3 +176,90 @@
     if (location.hash === "#prenota") open(DEFAULT_URL, null);
   })();
 })();
+
+/* Home immersiva: logo grande al centro che, scorrendo, sale nella barra; video di sfondo */
+(function () {
+  "use strict";
+  if (!document.body.classList.contains("home")) return;
+  var nav = document.getElementById("nav");
+  var hero = document.querySelector(".hero");
+  var slot = nav && nav.querySelector(".nav-logo");
+  if (!nav || !hero || !slot) return;
+
+  /* --- logo --- */
+  var slotLink = slot.closest("a");
+  var fx = document.createElement("a");
+  fx.className = "hero-logo";
+  fx.href = "index.html";
+  fx.setAttribute("aria-label", "UNICO Restaurant, home");
+  var img = document.createElement("img");
+  img.src = slot.getAttribute("src");
+  img.alt = "";
+  img.width = 200; img.height = 200;
+  fx.appendChild(img);
+  document.body.appendChild(fx);
+  document.documentElement.classList.add("has-hero-logo");
+  if (slotLink) { slotLink.setAttribute("aria-hidden", "true"); slotLink.setAttribute("tabindex", "-1"); }
+
+  var g = { size: 180, sx: 0, sy: 0, ex: 0, ey: 0, es: 1, range: 300 };
+  var ticking = false;
+
+  function measure() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    g.size = Math.max(110, Math.min(vw * 0.44, 170, vh * 0.24));
+    g.sx = (vw - g.size) / 2;
+    g.sy = vh * 0.27 - g.size / 2;
+    var r = slot.getBoundingClientRect();
+    g.ex = r.left; g.ey = r.top; g.es = r.width / g.size;
+    g.range = Math.max(180, vh * 0.34);
+    fx.style.width = g.size + "px";
+    fx.style.height = g.size + "px";
+    update();
+  }
+  function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var p = ease(Math.max(0, Math.min(1, y / g.range)));
+    var x = g.sx + (g.ex - g.sx) * p;
+    var yy = g.sy + (g.ey - g.sy) * p;
+    var s = 1 + (g.es - 1) * p;
+    fx.style.transform = "translate3d(" + x.toFixed(1) + "px," + yy.toFixed(1) + "px,0) scale(" + s.toFixed(4) + ")";
+    nav.classList.toggle("is-scrolled", y > 24);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", measure);
+  window.addEventListener("orientationchange", function () { setTimeout(measure, 250); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+
+  /* --- video: parte dopo la foto, solo se la connessione e le preferenze lo permettono --- */
+  var video = hero.querySelector(".hero-video");
+  if (!video) return;
+  var conn = navigator.connection || {};
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "")) return;
+
+  var mq = window.matchMedia("(max-aspect-ratio: 1/1)");
+  var current = "";
+  function load() {
+    var src = mq.matches ? video.dataset.srcPortrait : video.dataset.srcLandscape;
+    if (!src || src === current) return;
+    current = src;
+    video.classList.remove("is-on");
+    video.src = src;
+    video.muted = true;
+    var pr = video.play();
+    if (pr && pr.catch) pr.catch(function () {});
+  }
+  video.addEventListener("playing", function () { video.classList.add("is-on"); });
+  if (mq.addEventListener) mq.addEventListener("change", load);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) {
+      if (!current) return;
+      if (e[0].isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else video.pause();
+    }, { threshold: 0.05 }).observe(hero);
+  }
+  if (document.readyState === "complete") load(); else window.addEventListener("load", load);
+})();
