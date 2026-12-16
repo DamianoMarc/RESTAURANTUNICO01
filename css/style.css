@@ -487,3 +487,16 @@ html,body{max-width:100%;overflow-x:clip}
 @media (hover:none){
   .btn:hover,.tile:hover,.hero-chef:hover{transform:none}
 }
+
+
+/* Mobile: logo fisso in alto a sinistra; illustrazione sopra la località */
+@media (max-width:899px){
+  .home .nav-inner{justify-content:flex-start}
+  .home .nav-inner > a[aria-label="UNICO Restaurant, home"]{order:0;margin-right:auto;flex:0 0 auto}
+  .home .nav-actions{margin-left:auto}
+  .home .hero-copy{display:flex;flex-direction:column;align-items:flex-start}
+  .home .hero-chef{position:relative;top:auto;right:auto;align-self:flex-start;width:clamp(112px,30vw,145px);margin:0 0 12px;z-index:2}
+}
+@media (max-width:360px){
+  .home .hero-chef{width:104px;margin-bottom:8px}
+}
