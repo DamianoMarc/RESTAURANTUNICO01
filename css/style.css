@@ -500,3 +500,10 @@ html,body{max-width:100%;overflow-x:clip}
 @media (max-width:360px){
   .home .hero-chef{width:104px;margin-bottom:8px}
 }
+
+/* FIX DEFINITIVO: il logo non deve animarsi dal centro verso la navbar */
+.hero-logo,
+.home .hero-logo{display:none!important;opacity:0!important;visibility:hidden!important;animation:none!important;transition:none!important}
+.has-hero-logo .nav-logo,
+.home .nav-logo{visibility:visible!important;opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.home .nav-inner > a[aria-label="UNICO Restaurant, home"]{position:relative;left:auto;top:auto;transform:none!important}
