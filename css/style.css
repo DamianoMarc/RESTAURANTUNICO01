@@ -325,3 +325,165 @@ footer{border-top:1px solid var(--line);margin-top:0}
 .hero-logo img{display:block;width:100%;height:100%;border-radius:50%}
 .has-hero-logo .nav-logo{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+
+/* =========================================================
+   MOBILE FIX — UNICO RESTAURANT
+   Override responsive in coda: non modifica il layout desktop.
+========================================================= */
+
+/* Hero con illustrazione del cuoco */
+.hero--with-chef{position:relative}
+.hero-chef{
+  position:absolute;
+  z-index:2;
+  display:block;
+  width:clamp(116px,17vw,220px);
+  right:clamp(22px,7vw,100px);
+  top:clamp(96px,15vh,160px);
+  line-height:0;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.24));
+  transition:transform .25s ease,filter .25s ease;
+}
+.hero-chef img{display:block;width:100%;height:auto}
+.hero-chef:hover{transform:translateY(-3px);filter:drop-shadow(0 16px 28px rgba(0,0,0,.32))}
+
+/* Evita che header e menu coprano contenuti o rispettino male le safe-area */
+.home .nav{padding-top:env(safe-area-inset-top)}
+.mobile-menu{
+  max-height:calc(100dvh - var(--nav-h) - env(safe-area-inset-top));
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding-bottom:max(26px,env(safe-area-inset-bottom));
+}
+.nav-inner{min-width:0}
+.nav-actions{flex-shrink:0}
+.nav-mob-cta{white-space:nowrap}
+
+/* Immagini e contenuti non devono generare scroll orizzontale */
+html,body{max-width:100%;overflow-x:clip}
+.wrap{min-width:0}
+.band,.photo-band,.hero{min-width:0}
+.facts dd,.footer-col li,.footer-bottom span{overflow-wrap:anywhere}
+
+/* Tablet e telefoni */
+@media (max-width:899px){
+  :root{--nav-h:64px}
+  .nav-inner{padding-inline:16px;gap:10px}
+  .nav-logo{width:44px;height:44px}
+  .nav-actions{gap:8px}
+  .nav-mob-cta{padding:9px 15px;font-size:13px}
+  .burger{width:40px;height:42px}
+  .home .hero{min-height:100svh;min-height:100dvh}
+  .home .hero-copy{
+    width:100%;
+    padding:calc(var(--nav-h) + 32px) 22px calc(34px + env(safe-area-inset-bottom));
+    text-align:left;
+  }
+  .home .hero h1{
+    max-width:11ch;
+    margin:0;
+    font-size:clamp(42px,8.5vw,68px);
+    line-height:.98;
+    text-wrap:balance;
+  }
+  .home .hero .claim{font-size:clamp(21px,4.5vw,27px);margin:12px 0 22px}
+  .home .hero .btn-row{justify-content:flex-start;gap:10px}
+  .home .hero .btn-row .btn{min-height:48px;padding:12px 19px}
+  .hero-chef{
+    width:clamp(112px,23vw,175px);
+    top:calc(var(--nav-h) + 38px + env(safe-area-inset-top));
+    right:18px;
+  }
+  .band{padding:64px 0}
+  .head{margin-bottom:28px}
+  .facts div{grid-template-columns:112px minmax(0,1fr);gap:12px}
+  .photo-band{min-height:340px}
+  .photo-band .wrap{padding-block:58px}
+  .map-wrap iframe{height:280px}
+  .footer-grid{gap:28px;padding:44px 0 32px}
+  .whatsapp{width:52px;height:52px;right:14px;bottom:max(14px,env(safe-area-inset-bottom))}
+}
+
+/* Smartphone stretti */
+@media (max-width:480px){
+  :root{--nav-h:60px}
+  body{font-size:15px;line-height:1.65}
+  .wrap{padding-inline:20px}
+  .nav-inner{padding-inline:12px}
+  .nav-logo{width:40px;height:40px}
+  .nav-mob-cta{padding:8px 12px;font-size:12px}
+  .nav-actions{gap:5px}
+  .burger{width:38px}
+  .mobile-menu{padding-inline:20px}
+  .mobile-menu a{font-size:21px;padding:13px 2px}
+  .home .hero{min-height: min(100svh, 900px);min-height:min(100dvh,900px)}
+  .home .hero::after{
+    background:linear-gradient(180deg,
+      rgba(25,26,24,.42) 0%,
+      rgba(25,26,24,.18) 24%,
+      rgba(25,26,24,.56) 52%,
+      rgba(25,26,24,.97) 100%);
+  }
+  .home .hero-copy{
+    padding:calc(var(--nav-h) + 24px) 20px calc(28px + env(safe-area-inset-bottom));
+  }
+  .home .hero h1{font-size:clamp(39px,10.5vw,52px);max-width:10ch}
+  .home .hero .claim{font-size:21px;margin:10px 0 20px}
+  .home .hero .btn-row{display:grid;grid-template-columns:1fr;max-width:260px;gap:10px}
+  .home .hero .btn-row .btn{width:100%;min-height:48px}
+  .hero-chef{
+    width:clamp(104px,31vw,138px);
+    top:calc(var(--nav-h) + 34px + env(safe-area-inset-top));
+    right:12px;
+  }
+  .band{padding:52px 0}
+  .head{margin-bottom:24px}
+  .head h2{font-size:34px}
+  .head p{font-size:14px}
+  .facts div{grid-template-columns:1fr;gap:3px;padding:13px 0}
+  .facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .facts dd{font-size:14px}
+  .tiles{grid-template-columns:1fr}
+  .tile{padding:22px 2px}
+  .tile p{font-size:14px}
+  .photo-band{min-height:300px}
+  .photo-band .wrap{padding-block:48px}
+  .photo-band h2{font-size:34px;max-width:15ch}
+  .map-wrap{margin-top:24px}
+  .map-wrap iframe{height:240px}
+  .map-consent{padding:18px!important}
+  .map-consent p{font-size:13px;line-height:1.55}
+  .map-consent .btn{width:100%;min-height:46px}
+  .map-consent-link{display:block;margin-top:12px;font-size:13px}
+  .faq-item summary{font-size:19px;padding:17px 0}
+  .faq-item p{font-size:14px}
+  .cta h2{font-size:35px}
+  .cta .btn-row{display:grid;grid-template-columns:1fr;gap:10px}
+  .cta .btn-row .btn{width:100%;min-height:48px}
+  .footer-grid{gap:26px;padding:38px 0 28px}
+  .footer-bottom{font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+  .whatsapp{width:50px;height:50px;right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+
+/* Telefoni molto piccoli: priorità a titolo, CTA e spazio utile */
+@media (max-width:360px){
+  .nav-inner{padding-inline:9px}
+  .nav-mob-cta{padding:8px 9px;font-size:11px}
+  .home .hero h1{font-size:38px}
+  .home .hero-copy{padding-inline:16px}
+  .hero-chef{width:100px;right:8px;top:calc(var(--nav-h) + 30px)}
+  .wrap{padding-inline:16px}
+}
+
+/* Il menu resta leggibile anche con viewport landscape */
+@media (max-height:520px) and (max-width:899px){
+  .home .hero{min-height:620px}
+  .home .hero-copy{padding-top:100px;padding-bottom:24px}
+  .hero-chef{width:105px;top:72px}
+}
+
+/* Dispositivi senza hover: niente animazioni al tap */
+@media (hover:none){
+  .btn:hover,.tile:hover,.hero-chef:hover{transform:none}
+}
